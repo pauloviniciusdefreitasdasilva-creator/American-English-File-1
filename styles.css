@@ -148,3 +148,13 @@
 .youtube-playlist-actions{display:flex;justify-content:flex-end;margin:10px 0 4px}
 .youtube-playlist-actions a{display:inline-flex;align-items:center;padding:10px 14px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:800;text-decoration:none}
 .youtube-playlist-actions a:hover{border-color:var(--accent);color:var(--accent2)}
+
+
+/* Unit-specific video catalog */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.video-card{overflow:hidden;padding:0}
+.video-player-wrap{background:#080b12;aspect-ratio:16/9}
+.video-player-wrap video{display:block;width:100%;height:100%;object-fit:contain}
+.video-card-body{padding:18px}
+.video-card-body h3{margin:0 0 8px}
+.video-card-body .media-status{color:var(--danger,#b45309);font-size:.9rem;margin-top:10px}
