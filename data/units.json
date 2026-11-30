@@ -382,28 +382,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · Welcome to the class",
-          "prompt": "Introduce the topic “Welcome to the class”. What do you already know about introductions, countries, classroom language and contact details? Give two examples."
+          "title": "Introductions",
+          "prompt": "What do you usually say when you meet someone for the first time? How do you introduce yourself?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with introductions, countries, classroom language and contact details. What is similar or different in your life?"
+          "title": "Countries and identity",
+          "prompt": "Where are you from, and what do you like most about your city or country?"
         },
         {
-          "title": "Language challenge · BE: affirmative and negative",
-          "prompt": "Use the target language “BE: affirmative and negative” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Getting to know someone",
+          "prompt": "What three questions would you ask a new classmate to get to know them better?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “Nice to meet you.”, “Where are you from?”, “How do you spell that?”. Explain when you would say them."
+          "title": "Spelling and contact details",
+          "prompt": "Have you ever had to spell your name or email address for someone? Was it easy to understand?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about introductions, countries, classroom language and contact details. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about Welcome to the class. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Classroom communication",
+          "prompt": "What can you say in English when you don’t understand your teacher or need someone to repeat something?"
         }
       ]
     },
@@ -779,28 +775,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · Are you neat or messy?",
-          "prompt": "Introduce the topic “Are you neat or messy?”. What do you already know about personal objects, colors, adjectives, rules and feelings? Give two examples."
+          "title": "Your personal space",
+          "prompt": "Are you a neat or messy person? Describe your room or workspace."
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with personal objects, colors, adjectives, rules and feelings. What is similar or different in your life?"
+          "title": "Everyday objects",
+          "prompt": "Which three objects do you use every day? What are they made of and what do they look like?"
         },
         {
-          "title": "Language challenge · Singular and plural nouns",
-          "prompt": "Use the target language “Singular and plural nouns” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Colors and preferences",
+          "prompt": "Which colors do you like wearing or using at home? Are there any colors you never choose?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “What’s it like?”, “It’s made of…”, “Be careful!”. Explain when you would say them."
+          "title": "Rules and instructions",
+          "prompt": "What rules do you have at home, at work or in the classroom? Which rule is the most important?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about personal objects, colors, adjectives, rules and feelings. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about Are you neat or messy?. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Making suggestions",
+          "prompt": "Your room is very messy. What should you do first? Give your partner three instructions or suggestions."
         }
       ]
     },
@@ -1177,28 +1169,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · America: good and bad",
-          "prompt": "Introduce the topic “America: good and bad”. What do you already know about opinions, everyday routines, jobs and animals? Give two examples."
+          "title": "A good place to live",
+          "prompt": "What do you think makes a city or country a good place to live? What are its disadvantages?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with opinions, everyday routines, jobs and animals. What is similar or different in your life?"
+          "title": "Daily routine",
+          "prompt": "What does a normal weekday look like for you, from morning to night?"
         },
         {
-          "title": "Language challenge · Simple present: affirmative and negative",
-          "prompt": "Use the target language “Simple present: affirmative and negative” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Jobs and working life",
+          "prompt": "What do you do, or what job would you like to do? What does a typical working day involve?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “In my opinion…”, “What do you do?”, “I work from… to…”. Explain when you would say them."
+          "title": "Habits and frequency",
+          "prompt": "How often do you exercise, cook, study English or meet your friends? Which habit would you like to change?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about opinions, everyday routines, jobs and animals. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about America: good and bad. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Animals and opinions",
+          "prompt": "Which animals make good pets, in your opinion? Are there any animals you would never want as pets?"
         }
       ]
     },
@@ -1574,28 +1562,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · Family photos",
-          "prompt": "Introduce the topic “Family photos”. What do you already know about family, daily routines, time and healthy lifestyles? Give two examples."
+          "title": "Family members",
+          "prompt": "Who are the people in your family? How would you describe each person?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with family, daily routines, time and healthy lifestyles. What is similar or different in your life?"
+          "title": "Family photos",
+          "prompt": "Choose a family photo you like. Who is in it, where are they and what is happening?"
         },
         {
-          "title": "Language challenge · Possessive ’s and Whose",
-          "prompt": "Use the target language “Possessive ’s and Whose” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Daily routines",
+          "prompt": "What time do you usually get up, have meals and go to bed? Is your routine different at weekends?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “What time do you…?”, “It belongs to…”, “I usually…”. Explain when you would say them."
+          "title": "Time together",
+          "prompt": "How often do you spend time with your family? What do you usually do together?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about family, daily routines, time and healthy lifestyles. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about Family photos. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Healthy lifestyle",
+          "prompt": "What does your family do to stay healthy? What healthy habit would you like everyone to adopt?"
         }
       ]
     },
@@ -1965,28 +1949,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · Vote for me!",
-          "prompt": "Introduce the topic “Vote for me!”. What do you already know about abilities, city life, current activities and weather? Give two examples."
+          "title": "Personal abilities",
+          "prompt": "What can you do very well? What would you like to learn to do?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with abilities, city life, current activities and weather. What is similar or different in your life?"
+          "title": "Life in the city",
+          "prompt": "What do you like and dislike about living in a big city? What places do you visit regularly?"
         },
         {
-          "title": "Language challenge · Can / can’t",
-          "prompt": "Use the target language “Can / can’t” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Things happening now",
+          "prompt": "What are you doing these days that is different from your usual routine?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “I can’t stand…”, “At the moment…”, “It’s getting…”. Explain when you would say them."
+          "title": "Weather and activities",
+          "prompt": "What kind of weather do you enjoy most? What do you usually do when the weather changes?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about abilities, city life, current activities and weather. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about Vote for me!. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Ideas for improvement",
+          "prompt": "If you could change one thing in your city, what would you do to make it better?"
         }
       ]
     },
@@ -2362,28 +2342,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · A North African story",
-          "prompt": "Introduce the topic “A North African story”. What do you already know about stories, dates, music, likes and preferences? Give two examples."
+          "title": "A story worth telling",
+          "prompt": "What is a story you remember from your childhood or from someone in your family?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with stories, dates, music, likes and preferences. What is similar or different in your life?"
+          "title": "Dates and memories",
+          "prompt": "What important date do you celebrate every year? Why is it meaningful to you?"
         },
         {
-          "title": "Language challenge · Object pronouns",
-          "prompt": "Use the target language “Object pronouns” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Music preferences",
+          "prompt": "What kind of music do you listen to, and when do you usually listen to it?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “What kind of music…?”, “I’m a big fan of…”, “It sounds…”. Explain when you would say them."
+          "title": "Favorites and recommendations",
+          "prompt": "Who is your favorite singer or band? What song or album would you recommend to a friend?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about stories, dates, music, likes and preferences. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about A North African story. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Likes and dislikes",
+          "prompt": "What activities do you enjoy doing in your free time? Is there anything you really dislike doing?"
         }
       ]
     },
@@ -2752,28 +2728,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · Selfies",
-          "prompt": "Introduce the topic “Selfies”. What do you already know about past events, personal memories and celebrations? Give two examples."
+          "title": "A memorable photo",
+          "prompt": "What is a photo on your phone that brings back a strong memory? What happened that day?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with past events, personal memories and celebrations. What is similar or different in your life?"
+          "title": "A special celebration",
+          "prompt": "Tell me about a birthday, party or celebration you really enjoyed. Where were you and who was there?"
         },
         {
-          "title": "Language challenge · Was / were",
-          "prompt": "Use the target language “Was / were” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "A first experience",
+          "prompt": "What was the first concert, trip or special event you remember attending? How was it?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “What happened?”, “I had a great time.”, “It was a long time ago.”. Explain when you would say them."
+          "title": "A funny moment",
+          "prompt": "What was a funny or surprising thing that happened to you recently?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about past events, personal memories and celebrations. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about Selfies. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "An unforgettable day",
+          "prompt": "Describe a day in the past when everything went really well. What made it special?"
         }
       ]
     },
@@ -3149,28 +3121,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · A murder mystery",
-          "prompt": "Introduce the topic “A murder mystery”. What do you already know about mysteries, houses, past descriptions and movement? Give two examples."
+          "title": "A mysterious place",
+          "prompt": "Have you ever been in a strange or unfamiliar house or building? What did you notice there?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with mysteries, houses, past descriptions and movement. What is similar or different in your life?"
+          "title": "The scene",
+          "prompt": "Imagine you arrive at a house and find the door open, the lights on and nobody inside. What do you think happened?"
         },
         {
-          "title": "Language challenge · Simple past review",
-          "prompt": "Use the target language “Simple past review” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "What happened?",
+          "prompt": "Tell a partner about a mystery, crime story or suspense film you know. What happened in the end?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “There was a…”, “What did you find?”, “It must be…”. Explain when you would say them."
+          "title": "Clues and suspects",
+          "prompt": "If you were investigating a mystery, what clues would you look for first and why?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about mysteries, houses, past descriptions and movement. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about A murder mystery. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Reconstruct the story",
+          "prompt": "Your friend says they heard a noise upstairs last night. Ask questions to discover where people were and what happened."
         }
       ]
     },
@@ -3540,28 +3508,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · #mydinnerlastnight",
-          "prompt": "Introduce the topic “#mydinnerlastnight”. What do you already know about food, quantities, meals, comparisons and numbers? Give two examples."
+          "title": "Last night's dinner",
+          "prompt": "What did you eat for dinner last night? What ingredients did you use?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with food, quantities, meals, comparisons and numbers. What is similar or different in your life?"
+          "title": "Food preferences",
+          "prompt": "What food do you love, and what food do you avoid? Is there anything you would like to try?"
         },
         {
-          "title": "Language challenge · Countable and uncountable nouns",
-          "prompt": "Use the target language “Countable and uncountable nouns” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Eating out",
+          "prompt": "Describe a restaurant or café you enjoy. What do you usually order there?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “Could I have…?”, “I’d like…”, “Anything else?”. Explain when you would say them."
+          "title": "Quantities and shopping",
+          "prompt": "What food do you normally buy every week? Which things do you buy a lot of, and which only a little?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about food, quantities, meals, comparisons and numbers. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about #mydinnerlastnight. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Compare meals",
+          "prompt": "Which is better for you: eating at home or eating out? Compare the cost, convenience and quality."
         }
       ]
     },
@@ -3938,28 +3902,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · The most dangerous place…",
-          "prompt": "Introduce the topic “The most dangerous place…”. What do you already know about places, travel, superlatives, plans and predictions? Give two examples."
+          "title": "Places to visit",
+          "prompt": "What is the most beautiful or interesting place you have ever visited? What makes it special?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with places, travel, superlatives, plans and predictions. What is similar or different in your life?"
+          "title": "Travel plans",
+          "prompt": "Where are you planning to go on your next trip? What would you like to do there?"
         },
         {
-          "title": "Language challenge · Superlative adjectives",
-          "prompt": "Use the target language “Superlative adjectives” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Travel choices",
+          "prompt": "What is the best way to travel around a new city: walking, public transport, car or bicycle? Why?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “What’s the best way to…?”, “I’m planning to…”, “It’s the most…”. Explain when you would say them."
+          "title": "Dangerous places",
+          "prompt": "What kinds of places or situations can be dangerous for tourists? How can people stay safe?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about places, travel, superlatives, plans and predictions. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about The most dangerous place…. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Dream destination",
+          "prompt": "If you could visit any place in the world next year, where would you go and what do you think it would be like?"
         }
       ]
     },
@@ -4335,28 +4295,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · Culture shock",
-          "prompt": "Introduce the topic “Culture shock”. What do you already know about adverbs, verb patterns, countries and technology? Give two examples."
+          "title": "Culture shock",
+          "prompt": "Have you ever experienced culture shock while travelling or meeting people from another country? What surprised you?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with adverbs, verb patterns, countries and technology. What is similar or different in your life?"
+          "title": "Customs and manners",
+          "prompt": "What behavior is considered polite in Brazil but might be unusual in another country?"
         },
         {
-          "title": "Language challenge · Adverbs of manner and modifiers",
-          "prompt": "Use the target language “Adverbs of manner and modifiers” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Technology in daily life",
+          "prompt": "Which technology or app do you use every day? How does it make your life easier?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “It’s considered rude to…”, “I’m trying to…”, “I forgot to…”. Explain when you would say them."
+          "title": "Learning new habits",
+          "prompt": "What new skill or technology are you trying to learn at the moment? What is difficult about it?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about adverbs, verb patterns, countries and technology. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about Culture shock. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Cultural differences",
+          "prompt": "What should visitors know before travelling to Brazil? Mention two customs or behaviors."
         }
       ]
     },
@@ -4732,28 +4688,24 @@
       ],
       "conversation": [
         {
-          "title": "Warm-up · I’ve seen it ten times!",
-          "prompt": "Introduce the topic “I’ve seen it ten times!”. What do you already know about life experiences, travel experiences and present perfect? Give two examples."
+          "title": "Life experiences",
+          "prompt": "What is something exciting you have done in your life? When did you do it?"
         },
         {
-          "title": "Personal connection",
-          "prompt": "Talk about your own experience with life experiences, travel experiences and present perfect. What is similar or different in your life?"
+          "title": "Travel experiences",
+          "prompt": "Have you ever travelled abroad? Where have you been, and what did you enjoy most?"
         },
         {
-          "title": "Language challenge · Present perfect and past participles",
-          "prompt": "Use the target language “Present perfect and past participles” to describe a real or imagined situation. Give at least three complete sentences."
+          "title": "Things you haven't tried",
+          "prompt": "What is something you have never done but would really like to try?"
         },
         {
-          "title": "Useful expressions",
-          "prompt": "Use these expressions naturally in a short exchange: “Have you ever…?”, “I’ve never…”, “Yes, I have. / No, I haven’t.”. Explain when you would say them."
+          "title": "Repeated experiences",
+          "prompt": "Is there a movie, series or place you have visited many times? Why do you keep returning to it?"
         },
         {
-          "title": "Role-play",
-          "prompt": "Create a two-person dialogue about life experiences, travel experiences and present perfect. Include a greeting or opening, at least three questions, follow-up answers, and a natural ending."
-        },
-        {
-          "title": "Fluency challenge",
-          "prompt": "Speak for 60–90 seconds about I’ve seen it ten times!. Include details, examples, and at least three words from this unit’s vocabulary."
+          "title": "Compare experiences",
+          "prompt": "What is the most memorable experience you have had so far? When did it happen, and who was with you?"
         }
       ]
     }
