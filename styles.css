@@ -103,3 +103,40 @@
 .original-media-cta span{font-size:11px;color:var(--muted);margin-top:3px}
 .original-media-cta a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border-radius:9px;background:var(--teal);color:#fff;font-size:11px;font-weight:800}
 @media(max-width:600px){.original-media-cta{align-items:stretch;flex-direction:column}.original-media-cta a{width:100%}}
+
+
+/* Conversation Lab — editorial image-led speaking cards */
+.conversation-hero{position:relative;isolation:isolate;min-height:280px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#263a4d,#657f89);margin-bottom:22px;box-shadow:var(--shadow)}
+.conversation-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.conversation-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,18,29,.88),rgba(9,18,29,.48) 55%,rgba(9,18,29,.08))}
+.conversation-hero-copy{position:relative;max-width:650px;padding:clamp(25px,5vw,42px);color:#fff}
+.conversation-hero-copy .eyebrow{color:#f5b9ad;font-size:10px;letter-spacing:.15em}
+.conversation-hero-copy h2{font:800 clamp(28px,4vw,40px) Manrope;margin:10px 0 7px;color:#fff}
+.conversation-hero-copy p{font-size:14px;line-height:1.55;color:#edf1f5;max-width:52ch;margin:0 0 18px}
+.conversation-level{display:inline-flex;padding:6px 10px;border:1px solid rgba(255,255,255,.35);border-radius:99px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.12em}
+.conversation-intro{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:20px 0 15px}
+.conversation-intro h3{font:800 20px Manrope;margin:5px 0}
+.conversation-intro p{font-size:12px;color:var(--muted);margin:0}
+.conversation-count{flex:0 0 auto;display:grid;place-items:center;min-width:76px;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.conversation-count b{font:800 22px Manrope;color:var(--accent2)}
+.conversation-count span{font-size:9px;color:var(--muted);font-weight:700}
+.conversation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.conversation-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:0 5px 18px rgba(0,0,0,.045);transition:transform .18s,border-color .18s}
+.conversation-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.conversation-card-image-wrap{height:145px;position:relative;overflow:hidden;background:var(--surface2)}
+.conversation-card-image-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.conversation-card:hover .conversation-card-image-wrap img{transform:scale(1.04)}
+.conversation-step{position:absolute;left:12px;top:12px;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(17,27,39,.82);color:#fff;font:800 11px Manrope;backdrop-filter:blur(8px)}
+.conversation-card-content{padding:16px}
+.conversation-card-type{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--teal)}
+.conversation-card-content h3{font:800 15px Manrope;margin:7px 0}
+.conversation-card-content p{font-size:12px;line-height:1.6;color:var(--muted);margin:0;min-height:76px}
+.conversation-copy-btn{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:13px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--ink);font-size:11px;font-weight:800;cursor:pointer}
+.conversation-copy-btn:hover{border-color:var(--accent);color:var(--accent2)}
+.conversation-routine{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:15px;border:1px solid color-mix(in srgb,var(--teal) 30%,var(--line));border-radius:13px;background:color-mix(in srgb,var(--teal) 7%,var(--surface))}
+.conversation-routine-icon{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:10px;background:var(--teal);color:white;font-size:16px}
+.conversation-routine b{font-size:12px}
+.conversation-routine p{font-size:11px;line-height:1.55;color:var(--muted);margin:4px 0 0}
+@media(max-width:760px){.conversation-grid{grid-template-columns:1fr}.conversation-hero{min-height:245px}.conversation-card-image-wrap{height:165px}.conversation-card-content p{min-height:0}}
+@media(min-width:761px) and (max-width:1050px){.conversation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.conversation-intro{align-items:flex-start}.conversation-intro h3{font-size:17px}.conversation-count{min-width:66px}.conversation-card-image-wrap{height:140px}}
