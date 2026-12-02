@@ -158,3 +158,8 @@
 .video-card-body{padding:18px}
 .video-card-body h3{margin:0 0 8px}
 .video-card-body .media-status{color:var(--danger,#b45309);font-size:.9rem;margin-top:10px}
+
+/* Embedded YouTube playlist videos */
+.video-player-wrap{position:relative;aspect-ratio:16/9;background:#080b12;overflow:hidden}
+.video-player-wrap iframe{display:block;width:100%;height:100%;border:0}
+.video-card-body .text-link{display:inline-block;margin-top:8px}
