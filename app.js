@@ -1,76 +1,132 @@
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const STORE='aef1-progress-v1',NOTE='aef1-notes-v1',THEME='aef1-theme-v1';
-let course=null,media=null,activeUnitId=1;const HOME_HTML=$('#main').innerHTML;
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+(() => {
+'use strict';
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+const STORE='aef1-progress-v2', NOTE='aef1-notes-v2', THEME='aef1-theme-v2';
+let course, media, activeUnitId=1;
+const main=$('#main');
+const HOME_HTML=main.innerHTML;
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)) ?? fallback}catch{return fallback}};
+const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 const progress=()=>read(STORE,{});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem(THEME,t);$('#themeToggle').textContent=t==='dark'?'☀':'☾'}
-function updateProgress(){const p=progress(),done=Object.values(p).filter(Boolean).length,total=24,pc=Math.round(done/total*100);$('#progressPercent').textContent=pc+'%';$('#progressCount').textContent=done+' de 24 aulas';$('#progressBar').style.width=pc+'%'}
-function renderNav(){$('#unitNav').innerHTML=course.units.map(u=>'<a href="#unit-'+u.id+'">Unit '+String(u.id).padStart(2,'0')+' <span class="muted">· '+esc(u.title)+'</span></a>').join('')}
-function renderHome(){const p=progress();$('#unitGrid').innerHTML=course.units.map(u=>{const done=Number(!!p[u.id+'-sb'])+Number(!!p[u.id+'-wb']);return '<a class="unit-card" href="#unit-'+u.id+'"><div class="unit-num">UNIT '+String(u.id).padStart(2,'0')+'</div><h3>'+esc(u.title)+'</h3><p>'+esc(u.subtitle)+'<br>'+esc(u.theme)+'</p><div class="unit-footer"><span>'+done+'/2 lessons completed</span><span class="arrow">↗</span></div></a>'}).join('');updateProgress()}
-function renderUnit(id,tab='overview'){activeUnitId=Number(id);const u=course.units.find(x=>x.id===id);if(!u)return;const p=progress();$('#main').innerHTML='<div class="lesson-head"><div><div class="eyebrow">AMERICAN ENGLISH FILE 1 · ELEMENTARY · UNIT '+String(id).padStart(2,'0')+'</div><h1>'+esc(u.title)+'</h1><p>'+esc(u.subtitle)+' · '+esc(u.theme)+'</p></div><div class="lesson-actions"><span class="pill">Unit '+id+' / 12</span><button class="secondary-btn" id="printLesson">Print study view</button></div></div><div class="tabs" role="tablist"><button type="button" class="tab-btn '+(tab==='overview'?'active':'')+'" data-tab="overview">Overview</button><button class="tab-btn '+(tab==='student'?'active':'')+'" data-tab="student">Student’s Book</button><button class="tab-btn '+(tab==='workbook'?'active':'')+'" data-tab="workbook">Workbook</button><button class="tab-btn '+(tab==='conversation'?'active':'')+'" data-tab="conversation">Conversation Lab</button><button class="tab-btn '+(tab==='media'?'active':'')+'" data-tab="media">Videos</button><button class="tab-btn '+(tab==='notes'?'active':'')+'" data-tab="notes">My Notes</button></div><div id="unitContent"></div><div class="lesson-footer-actions"><div class="completion-actions"><button class="completion-btn '+(p[id+'-sb']?'is-complete':'')+'" data-complete="sb"><span class="completion-icon">'+(p[id+'-sb']?'✓':'○')+'</span><span>Student’s Book</span><span class="completion-state">'+(p[id+'-sb']?'Completed':'Mark complete')+'</span></button><button class="completion-btn '+(p[id+'-wb']?'is-complete':'')+'" data-complete="wb"><span class="completion-icon">'+(p[id+'-wb']?'✓':'○')+'</span><span>Workbook</span><span class="completion-state">'+(p[id+'-wb']?'Completed':'Mark complete')+'</span></button></div><a class="next-unit-link" href="#unit-'+Math.min(12,id+1)+'"><span>Next unit</span><span aria-hidden="true">→</span></a></div>';
-$('#printLesson').addEventListener('click',()=>window.print());renderTab(u,tab);bindMedia();$$('[data-tab]').forEach(button=>{button.onclick=()=>renderUnit(id,button.dataset.tab)});$$('[data-complete]').forEach(button=>{button.onclick=()=>{const q=progress();q[id+'-'+button.dataset.complete]=!q[id+'-'+button.dataset.complete];save(STORE,q);renderUnit(id,tab);updateProgress();toast('Progresso atualizado')}});
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeArray=value=>Array.isArray(value)?value:[];
+function toast(message){const el=$('#toast');if(!el)return;el.textContent=message;el.classList.add('show');window.clearTimeout(toast.timer);toast.timer=window.setTimeout(()=>el.classList.remove('show'),2200)}
+function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(THEME,theme);const b=$('#themeToggle');if(b)b.textContent=theme==='dark'?'☀':'☾'}
+function updateProgress(){
+ const p=progress(),done=Object.values(p).filter(Boolean).length,percent=Math.round(done/24*100);
+ const pct=$('#progressPercent'),count=$('#progressCount'),bar=$('#progressBar');
+ if(pct)pct.textContent=percent+'%';if(count)count.textContent=done+' de 24 aulas';if(bar)bar.style.width=percent+'%';
 }
-function grammarHTML(g,i){return '<article class="panel grammar-card"><span class="eyebrow">GRAMMAR LAB · '+String.fromCharCode(65+i)+'</span><h3>'+esc(g.title)+'</h3><p>'+esc(g.explanation)+'</p><div class="callout"><b>Form</b><br>'+esc(g.form)+'</div><div class="example-box"><b>'+esc(g.examples)+'</b><div class="muted">'+esc(g.translation)+'</div></div><p><b>Usage note:</b> '+esc(g.usage)+'</p><div class="error-box"><b>Common error:</b> <s>'+esc(g.commonError)+'</s><br><b>Correction:</b> '+esc(g.correction)+'<br>'+esc(g.errorExplanation)+'</div></article>'}
+function renderNav(){
+ $('#unitNav').innerHTML=course.units.map(u=>'<a class="unit-nav-link" href="#unit-'+u.id+'/overview">Unit '+String(u.id).padStart(2,'0')+' <span class="muted">· '+esc(u.title)+'</span></a>').join('');
+}
+function renderHome(){
+ const p=progress();
+ $('#unitGrid').innerHTML=course.units.map(u=>{
+  const done=Number(!!p[u.id+'-sb'])+Number(!!p[u.id+'-wb']);
+  return '<a class="unit-card" href="#unit-'+u.id+'/overview"><div class="unit-num">UNIT '+String(u.id).padStart(2,'0')+'</div><h3>'+esc(u.title)+'</h3><p>'+esc(u.subtitle)+'<br>'+esc(u.theme)+'</p><div class="unit-footer"><span>'+done+'/2 lessons completed</span><span class="arrow">↗</span></div></a>';
+ }).join('');
+ updateProgress();
+}
+function grammarHTML(g,i){
+ return '<article class="panel grammar-card"><span class="eyebrow">GRAMMAR LAB · '+String.fromCharCode(65+i)+'</span><h3>'+esc(g.title)+'</h3><p>'+esc(g.explanation)+'</p><div class="callout"><b>Form</b><br>'+esc(g.form)+'</div><div class="example-box"><b>'+esc(g.examples)+'</b><div class="muted">'+esc(g.translation)+'</div></div><p><b>Usage note:</b> '+esc(g.usage)+'</p><div class="error-box"><b>Common error:</b> <s>'+esc(g.commonError)+'</s><br><b>Correction:</b> '+esc(g.correction)+'<br>'+esc(g.errorExplanation)+'</div></article>';
+}
 function vocabHTML(v){return '<div class="vocab-row"><div><b>'+esc(v.word)+'</b><small>'+esc(v.meaning)+'</small></div><div>'+esc(v.example)+'<small>'+esc(v.translation)+'</small></div></div>'}
 function chunksHTML(c){return '<div class="chunk-row"><div><b>'+esc(c.phrase)+'</b><small>'+esc(c.meaning)+'</small></div><div>'+esc(c.use)+'<small>'+esc(c.example)+' · '+esc(c.translation)+'</small></div></div>'}
-function practiceHTML(qs,kind){return '<div class="quiz" data-kind="'+kind+'">'+qs.map((q,i)=>'<div class="practice-q" data-q="'+kind+'-'+i+'"><div class="question-label">'+(i+1)+'. '+esc(q.question)+'</div>'+(q.type==='mc'?'<div class="option-list">'+q.options.map((o,j)=>'<label class="option"><input type="radio" name="'+kind+'-'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'</div>':'<input class="answer-input" type="text" placeholder="Write your answer...">')+'<div class="feedback" aria-live="polite"></div></div>').join('')+'<button class="action-btn" data-grade="'+kind+'">Check answers</button><span class="quiz-result" id="result-'+kind+'" aria-live="polite"></span></div>'}
-function gradeQuiz(u,kind){const qs=kind==='sb'?u.practice.studentBook:u.practice.workbook;let score=0;qs.forEach((q,i)=>{const node=$('[data-q="'+kind+'-'+i+'"]');let ok=false;if(q.type==='mc'){const v=node.querySelector('input:checked');ok=!!v&&q.options[Number(v.value)]===q.answer}else{const v=node.querySelector('input')?.value.trim().toLowerCase();const accepted=String(q.answer).split('|').map(x=>x.trim().toLowerCase());ok=!!v&&accepted.includes(v)}if(ok)score++;const fb=node.querySelector('.feedback');fb.className='feedback '+(ok?'good':'bad');fb.textContent=(ok?'Correct. ':'Try again. ')+q.explanation+(q.type==='fill'?' Accepted answer(s): '+q.answer.replaceAll('|',' / '):'')});$('#result-'+kind).textContent='Score: '+score+'/'+qs.length;toast('Resultado: '+score+'/'+qs.length)}
-function scheduleHTML(items,title){return '<div class="panel"><span class="eyebrow">SUGGESTED LESSON ROUTE</span><h3>'+esc(title)+'</h3><div class="schedule-list">'+items.map(x=>'<div class="schedule-row"><span>'+esc(x[0])+'</span><b>'+x[1]+' min</b></div>').join('')+'</div><p class="muted small">Suggested timing from the uploaded course companion; adapt to the learner’s pace.</p></div>'}
-function renderTab(u,tab){const box=$('#unitContent');try{
-if(tab==='overview'){box.innerHTML='<div class="content-grid"><article class="panel"><span class="eyebrow">UNIT OVERVIEW</span><h2>'+esc(u.title)+'</h2><p>'+esc(u.theme)+'</p><h3>Lesson topics</h3><ul>'+u.videoTopics.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="callout">The unit content below follows the uploaded course source: grammar explanations, bilingual vocabulary, useful chunks, practice questions and lesson timing.</div></article>'+scheduleHTML(u.studentBookSchedule,'Student’s Book · suggested 120-minute route')+'</div><section class="section-block"><div class="section-heading"><div><span class="eyebrow">LANGUAGE PREVIEW</span><h2>Grammar focus</h2></div></div><div class="grammar-grid">'+u.grammar.map(grammarHTML).join('')+'</div></section><section class="section-block"><div class="section-heading"><div><span class="eyebrow">QUICK CHECK</span><h2>Student’s Book practice</h2></div></div><article class="panel">'+practiceHTML(u.practice.studentBook.slice(0,3),'sb')+'</article></section>'}
-else if(tab==='student'||tab==='workbook'){const isSB=tab==='student',kind=isSB?'sb':'wb',qs=isSB?u.practice.studentBook:u.practice.workbook;box.innerHTML='<section class="section-block"><div class="section-heading"><div><span class="eyebrow">'+(isSB?'STUDENT’S BOOK':'WORKBOOK')+' · UNIT '+u.id+'</span><h2>'+(isSB?'Language input & guided study':'Practice & consolidation')+'</h2><p>'+esc(u.theme)+'</p></div></div></section><section class="section-block"><div class="section-heading"><div><h2>Grammar Lab</h2><p>Portuguese explanations, forms, examples and common-error corrections.</p></div></div><div class="grammar-grid">'+u.grammar.map(grammarHTML).join('')+'</div></section><section class="section-block"><div class="section-heading"><div><h2>Vocabulary builder</h2><p>English words with Portuguese meanings and bilingual examples.</p></div></div><article class="panel"><div class="vocab-list">'+u.vocabulary.map(vocabHTML).join('')+'</div></article></section><section class="section-block"><div class="section-heading"><div><h2>Useful English chunks</h2><p>Expressions, when to use them and model examples.</p></div></div><article class="panel"><div class="chunk-list">'+u.chunks.map(chunksHTML).join('')+'</div></article></section><section class="section-block"><div class="section-heading"><div><h2>'+(isSB?'Student’s Book':'Workbook')+' activities</h2><p>'+qs.length+' source-based questions · automatic feedback.</p></div></div><article class="panel">'+practiceHTML(qs,kind)+'</article></section>'+scheduleHTML(isSB?u.studentBookSchedule:u.workbookSchedule,isSB?'Student’s Book lesson route':'Workbook lesson route')}
-else if(tab==='conversation'){
-const unitImages={
-1:'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85',
-2:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85',
-3:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85',
-4:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85',
-5:'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1400&q=85',
-6:'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1400&q=85',
-7:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=85',
-8:'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=85',
-9:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=85',
-10:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85',
-11:'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1400&q=85',
-12:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85'
-};
-const cardImages=[
-'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80',
-'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80',
-'https://images.unsplash.com/photo-1455390582262-044cfaea07f0?auto=format&fit=crop&w=700&q=80',
-'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80',
-'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=80',
-'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80'
-];
-box.innerHTML='<section class="conversation-hero"><img class="conversation-hero-image" src="'+unitImages[u.id]+'" alt="'+esc(u.theme)+'" onerror="this.style.display=\'none\'"><div class="conversation-hero-shade"></div><div class="conversation-hero-copy"><span class="eyebrow">SPEAKING STUDIO · UNIT '+u.id+'</span><h2>Conversation Lab</h2><p>'+esc(u.theme)+'</p><span class="conversation-level">ELEMENTARY · A1</span></div></section><div class="conversation-intro"><div><span class="eyebrow">YOUR SPEAKING PRACTICE</span><h3>Talk about it. Make it yours.</h3><p>Five topic-focused questions to develop ideas, give details and share personal experiences.</p></div><div class="conversation-count"><b>'+u.conversation.length+'</b><span>speaking tasks</span></div></div><div class="conversation-grid">'+u.conversation.map((c,i)=>'<article class="conversation-card"><div class="conversation-card-image-wrap"><img src="'+cardImages[i%cardImages.length]+'" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span class="conversation-step">0'+(i+1)+'</span></div><div class="conversation-card-content"><span class="conversation-card-type">'+(['TOPIC WARM-UP','PERSONAL EXPERIENCE','GIVE YOUR OPINION','DESCRIBE & EXPLAIN','DISCUSS & COMPARE'][i]||'SPEAKING')+'</span><h3>'+esc(c.title.replace(/^.*?· /,''))+'</h3><p>'+esc(c.prompt)+'</p><button class="conversation-copy-btn" data-copy-prompt="'+i+'"><span>Copy speaking prompt</span><span aria-hidden="true">↗</span></button></div></article>').join('')+'</div><div class="conversation-routine"><div class="conversation-routine-icon">✦</div><div><b>Your speaking routine</b><p>Plan for 30 seconds → speak for 60–90 seconds → ask a follow-up → switch roles. Try to use the unit’s vocabulary and target grammar.</p></div></div>';
+function practiceHTML(qs,kind){
+ return '<div class="quiz" data-kind="'+kind+'">'+safeArray(qs).map((q,i)=>{
+  const name=kind+'-'+i;
+  const options=q.type==='mc'?'<div class="option-list">'+safeArray(q.options).map((o,j)=>'<label class="option"><input type="radio" name="'+name+'" value="'+j+'"><span>'+esc(o)+'</span></label>').join('')+'</div>':'<input class="answer-input" type="text" autocomplete="off" placeholder="Write your answer...">';
+  return '<div class="practice-q" data-q="'+name+'"><div class="question-label">'+(i+1)+'. '+esc(q.question)+'</div>'+options+'<div class="feedback" aria-live="polite"></div></div>';
+ }).join('')+'<button class="action-btn" data-grade="'+kind+'">Check answers</button><span class="quiz-result" id="result-'+kind+'" aria-live="polite"></span></div>';
 }
-else if(tab==='media'){
-const unitVideos=(media?.video||[]).filter(v=>(v.units||[]).map(Number).includes(Number(u.id))&&v.payloadId);
-const videoCards=unitVideos.map(v=>{
-const playlistIndex=Number(String(v.payloadId).replace(/^v/i,''))-1;
-return '<article class="panel video-card"><div class="video-player-wrap"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQxoluJ46Zz2JxOQUa0oLkCi4tZb9nisC&index='+playlistIndex+'" title="'+esc(v.title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-card-body"><h3>'+esc(v.title)+'</h3><p class="muted small">Vídeo da playlist · '+esc(v.kind||'Course video')+'</p><a class="text-link" href="https://www.youtube.com/playlist?list=PLQxoluJ46Zz2JxOQUa0oLkCi4tZb9nisC&index='+ (playlistIndex+1) +'" target="_blank" rel="noopener noreferrer">Abrir este vídeo na playlist ↗</a></div></article>';
-}).join('');
-box.innerHTML='<section class="section-block"><div class="section-heading"><div><span class="eyebrow">VIDEO CLASSROOM · UNIT '+u.id+'</span><h2>Videos for this unit</h2><p>Vídeos incorporados diretamente da playlist do YouTube e separados por unidade.</p></div><span class="pill">'+unitVideos.length+' videos</span></div>'+(unitVideos.length?'<div class="video-grid">'+videoCards+'</div>':'<article class="panel empty-state">Não há vídeos associados a esta unidade no catálogo.</article>')+'</section><section class="section-block"><article class="panel"><h3>Playlist completa</h3><p class="muted">Abra a playlist para navegar por todos os vídeos do curso.</p><div class="youtube-playlist-actions"><a href="https://www.youtube.com/playlist?list=PLQxoluJ46Zz2JxOQUa0oLkCi4tZb9nisC" target="_blank" rel="noopener noreferrer">Abrir playlist completa no YouTube ↗</a></div></article></section>';
+function scheduleHTML(items,title){
+ return '<article class="panel"><span class="eyebrow">SUGGESTED LESSON ROUTE</span><h3>'+esc(title)+'</h3><div class="schedule-list">'+safeArray(items).map(x=>'<div class="schedule-row"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+' min</b></div>').join('')+'</div><p class="muted small">Suggested timing; adapt to the learner’s pace.</p></article>';
 }
-else{const n=read(NOTE,{});box.innerHTML='<article class="panel"><span class="eyebrow">PERSONAL STUDY JOURNAL</span><h2>My Notes · Unit '+u.id+'</h2><p class="muted">Anotações salvas somente neste navegador.</p><textarea class="notes-area" id="unitNotes" placeholder="New vocabulary, questions, mistakes to review...">'+esc(n[u.id]||'')+'</textarea><button class="action-btn" id="saveNotes" style="margin-top:10px">Save notes</button></article>';$('#saveNotes').addEventListener('click',()=>{const v=read(NOTE,{});v[u.id]=$('#unitNotes').value;save(NOTE,v);toast('Anotações salvas neste dispositivo')})}
-$$('[data-grade]').forEach(b=>b.addEventListener('click',()=>gradeQuiz(u,b.dataset.grade)));
-$$('[data-copy-prompt]').forEach(b=>b.addEventListener('click',()=>{const c=u.conversation[Number(b.dataset.copyPrompt)];(navigator.clipboard?.writeText?navigator.clipboard.writeText(c.prompt).then(()=>toast('Prompt copied')).catch(()=>toast(c.prompt)):toast(c.prompt))}));
-}catch(error){console.error('Erro ao abrir a guia '+tab,error);box.innerHTML='<article class="panel empty-state">Não foi possível abrir esta seção. Recarregue a página; o erro foi registrado no console para correção.</article>';}}
-function audioCard(a){return '<details class="media-entry"><summary><span class="track-number">'+esc(a.trackLabel)+'</span><span><b>'+esc(a.section||a.unitTitle)+'</b><small>'+esc(a.focus)+' · '+esc(a.book)+'</small></span><span class="muted">＋</span></summary><div class="media-entry-body"><div class="media-status">Recording file not uploaded yet · '+esc(a.filename)+'</div><audio controls playsinline preload="none" src="'+esc(a.path)+'"></audio><label class="speed-label">Playback speed <select class="speed-select"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label><div class="listening-prompts">'+(a.questions||[]).map(q=>'<div class="prompt-row"><b>'+esc(q.stage)+'</b><p>'+esc(q.prompt)+'</p></div>').join('')+'</div></div></details>'}
-function playlistEmbed(){return '<div class="youtube-playlist-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQxoluJ46Zz2JxOQUa0oLkCi4tZb9nisC" title="American English File 1 complete video playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="youtube-playlist-actions"><a href="https://www.youtube.com/playlist?list=PLQxoluJ46Zz2JxOQUa0oLkCi4tZb9nisC" target="_blank" rel="noopener noreferrer">Abrir playlist no YouTube ↗</a></div>'}
-function videoCard(v){return '<article class="panel video-card"><div class="video-player-wrap"><video controls playsinline preload="metadata" src="'+esc(v.path)+'"></video></div><div class="video-card-body"><h3>'+esc(v.title)+'</h3></div></article>'}
-function bindMedia(){$('audio,video').forEach(el=>{const select=el.parentElement?.querySelector('.speed-select');if(select)select.addEventListener('change',()=>{el.playbackRate=Number(select.value)});el.addEventListener('error',()=>{const card=el.closest('.video-card')||el.parentElement;const s=card?.querySelector('.media-status');if(s){s.hidden=false;s.textContent='Não foi possível carregar esta mídia.'}})})}
-function renderLibrary(){$('#main').innerHTML='<div class="lesson-head"><div><div class="eyebrow">RESOURCE CENTER</div><h1>Video Library</h1><p>Playlist completa do American English File 1, reproduzida diretamente nesta página.</p></div></div><div class="panel"><span class="eyebrow">OFFICIAL EMBED PLAYER</span><h2>All course videos</h2><p class="muted">Selecione os vídeos pela lista do player do YouTube. A reprodução é incorporada e não exige sair desta página.</p>'+playlistEmbed()+'</div>'}
-function renderProgress(){const p=progress(),done=Object.values(p).filter(Boolean).length;$('#main').innerHTML='<div class="lesson-head"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>Meu progresso</h1><p>Marque cada parte como concluída ao terminar.</p></div></div><div class="panel"><h2>Course completion</h2><div class="progress-track"><div class="progress-fill" style="width:'+Math.round(done/24*100)+'%"></div></div><p>'+done+' / 24 aulas concluídas</p>'+course.units.map(u=>'<div class="media-row"><b>Unit '+u.id+' · '+esc(u.title)+'</b><span class="muted">'+(p[u.id+'-sb']?'✓ SB':'○ SB')+' &nbsp; '+(p[u.id+'-wb']?'✓ WB':'○ WB')+'</span></div>').join('')+'<button class="secondary-btn" id="resetProgress">Reset progress</button></div>';$('#resetProgress').addEventListener('click',()=>{if(confirm('Reset all course progress on this device?')){save(STORE,{});renderProgress();updateProgress()}})}
-function route(){const h=location.hash||'#home';if(h.startsWith('#unit-')){const m=h.match(/#unit-(\d+)/);if(m)renderUnit(Number(m[1]));}else if(h==='#library')renderLibrary();else if(h==='#progress')renderProgress();else{$('#main').innerHTML=HOME_HTML;renderHome()}$$('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.route===(h==='#library'?'library':h==='#progress'?'progress':'home')));$('#sidebar').classList.remove('open')}
-async function init(){try{[course,media]=await Promise.all([fetch('data/units.json').then(r=>r.json()),fetch('data/media.json').then(r=>r.json())]);renderNav();renderHome();if(location.hash&&location.hash!=='#home')route()}catch(e){$('#main').innerHTML='<div class="empty-state">Could not load course data. Check that data/units.json and data/media.json are present.</div>';console.error(e)}}
+function tabsHTML(active){
+ const tabs=[['overview','Overview'],['student','Student’s Book'],['workbook','Workbook'],['conversation','Conversation Lab'],['media','Videos'],['notes','My Notes']];
+ return '<nav class="tabs" aria-label="Unit sections" role="tablist">'+tabs.map(([id,label])=>'<button type="button" class="tab-btn '+(active===id?'active':'')+'" role="tab" aria-selected="'+(active===id)+'" data-tab="'+id+'">'+label+'</button>').join('')+'</nav>';
+}
+function renderUnit(id,tab='overview'){
+ const unit=course.units.find(x=>Number(x.id)===Number(id));if(!unit)return;
+ activeUnitId=Number(unit.id);
+ const p=progress(),sbDone=!!p[id+'-sb'],wbDone=!!p[id+'-wb'];
+ main.innerHTML='<div class="lesson-head"><div><div class="eyebrow">AMERICAN ENGLISH FILE 1 · ELEMENTARY · UNIT '+String(id).padStart(2,'0')+'</div><h1>'+esc(unit.title)+'</h1><p>'+esc(unit.subtitle)+' · '+esc(unit.theme)+'</p></div><div class="lesson-actions"><span class="pill">Unit '+id+' / 12</span><button class="secondary-btn" data-print>Print study view</button></div></div>'+tabsHTML(tab)+'<div id="unitContent" aria-live="polite"></div><div class="lesson-footer-actions"><button class="completion-btn '+(sbDone?'is-complete':'')+'" data-complete="sb"><span class="completion-icon">'+(sbDone?'✓':'○')+'</span><span>Student’s Book</span><span class="completion-state">'+(sbDone?'Completed':'Mark complete')+'</span></button><button class="completion-btn '+(wbDone?'is-complete':'')+'" data-complete="wb"><span class="completion-icon">'+(wbDone?'✓':'○')+'</span><span>Workbook</span><span class="completion-state">'+(wbDone?'Completed':'Mark complete')+'</span></button><a class="next-unit-link" href="#unit-'+Math.min(12,Number(id)+1)+'/overview">Next unit →</a></div>';
+ renderTab(unit,tab);
+}
+function renderTab(u,tab){
+ const box=$('#unitContent');if(!box)return;
+ try{
+  if(tab==='overview'){
+   box.innerHTML='<div class="content-grid"><article class="panel"><span class="eyebrow">UNIT OVERVIEW</span><h2>'+esc(u.title)+'</h2><p>'+esc(u.theme)+'</p><h3>Lesson topics</h3><ul>'+safeArray(u.videoTopics).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="callout">Explore grammar, vocabulary, useful expressions and guided practice for this unit.</div></article>'+scheduleHTML(u.studentBookSchedule,'Student’s Book · lesson route')+'</div><section class="section-block"><div class="section-heading"><div><span class="eyebrow">LANGUAGE PREVIEW</span><h2>Grammar focus</h2></div></div><div class="grammar-grid">'+safeArray(u.grammar).map(grammarHTML).join('')+'</div></section><section class="section-block"><div class="section-heading"><div><span class="eyebrow">QUICK CHECK</span><h2>Student’s Book practice</h2></div></div><article class="panel">'+practiceHTML(safeArray(u.practice?.studentBook).slice(0,3),'sb')+'</article></section>';
+  }else if(tab==='student'||tab==='workbook'){
+   const isSB=tab==='student',kind=isSB?'sb':'wb',qs=isSB?u.practice.studentBook:u.practice.workbook;
+   box.innerHTML='<section class="section-block"><div class="section-heading"><div><span class="eyebrow">'+(isSB?'STUDENT’S BOOK':'WORKBOOK')+' · UNIT '+u.id+'</span><h2>'+(isSB?'Language input & guided study':'Practice & consolidation')+'</h2><p>'+esc(u.theme)+'</p></div></div></section><section class="section-block"><div class="section-heading"><div><h2>Grammar Lab</h2><p>Portuguese explanations, forms, examples and common-error corrections.</p></div></div><div class="grammar-grid">'+safeArray(u.grammar).map(grammarHTML).join('')+'</div></section><section class="section-block"><div class="section-heading"><div><h2>Vocabulary builder</h2><p>English words with Portuguese meanings and examples.</p></div></div><article class="panel"><div class="vocab-list">'+safeArray(u.vocabulary).map(vocabHTML).join('')+'</div></article></section><section class="section-block"><div class="section-heading"><div><h2>Useful English chunks</h2><p>Expressions, use cases and examples.</p></div></div><article class="panel"><div class="chunk-list">'+safeArray(u.chunks).map(chunksHTML).join('')+'</div></article></section><section class="section-block"><div class="section-heading"><div><h2>'+ (isSB?'Student’s Book':'Workbook')+' activities</h2><p>'+qs.length+' practice questions · automatic feedback.</p></div></div><article class="panel">'+practiceHTML(qs,kind)+'</article></section>'+scheduleHTML(isSB?u.studentBookSchedule:u.workbookSchedule,isSB?'Student’s Book lesson route':'Workbook lesson route');
+  }else if(tab==='conversation'){
+   box.innerHTML='<section class="panel"><span class="eyebrow">SPEAKING STUDIO · UNIT '+u.id+'</span><h2>Conversation Lab</h2><p>'+esc(u.theme)+'</p><p class="muted">Warm-up → develop your answer → give an example → ask a follow-up question.</p></section><div class="conversation-grid">'+safeArray(u.conversation).map((c,i)=>'<article class="panel conversation-card"><span class="eyebrow">SPEAKING TASK 0'+(i+1)+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.prompt)+'</p><button class="secondary-btn" data-copy-prompt="'+i+'">Copy prompt</button></article>').join('')+'</div><article class="panel conversation-routine"><b>Fluency routine</b><p>Plan for 30 seconds. Speak for 60–90 seconds. Add one example and ask a follow-up question.</p></article>';
+  }else if(tab==='media'){
+   const videos=safeArray(media?.video).filter(v=>safeArray(v.units).map(Number).includes(Number(u.id)));
+   const audio=safeArray(media?.audio).filter(a=>Number(a.unit)===Number(u.id));
+   const videoHTML=videos.map(v=>'<article class="panel video-card"><div class="video-card-body"><h3>'+esc(v.title)+'</h3><p class="muted small">'+esc(v.kind||'Course video')+' · '+(v.durationSeconds?Math.round(v.durationSeconds/60)+' min':'')+'</p><p class="media-status">O arquivo de vídeo não está hospedado neste repositório. Use a playlist do curso para assistir.</p><a class="text-link" href="https://www.youtube.com/playlist?list=PLQxoluJ46Zz2JxOQUa0oLkCi4tZb9nisC" target="_blank" rel="noopener noreferrer">Abrir playlist do curso ↗</a></div></article>').join('');
+   const audioHTML=audio.map(a=>'<details class="media-entry"><summary><span class="track-number">'+esc(a.trackLabel)+'</span><span><b>'+esc(a.section||a.unitTitle)+'</b><small>'+esc(a.focus)+' · '+esc(a.book)+'</small></span><span class="muted">＋</span></summary><div class="media-entry-body"><p class="media-status">Áudio não hospedado: '+esc(a.filename)+'</p><audio controls preload="none" src="'+esc(a.path)+'"></audio><div class="listening-prompts">'+safeArray(a.questions).map(q=>'<div class="prompt-row"><b>'+esc(q.stage)+'</b><p>'+esc(q.prompt)+'</p></div>').join('')+'</div></div></details>').join('');
+   box.innerHTML='<section class="section-block"><div class="section-heading"><div><span class="eyebrow">VIDEO CLASSROOM</span><h2>Videos for Unit '+u.id+'</h2><p>Vídeos relacionados a esta unidade.</p></div></div><div class="video-grid">'+(videoHTML||'<article class="panel empty-state">Nenhum vídeo listado para esta unidade.</article>')+'</div></section><section class="section-block"><div class="section-heading"><div><span class="eyebrow">LISTENING PRACTICE</span><h2>Audio guide</h2><p>'+audio.length+' faixas catalogadas com tarefas de escuta.</p></div></div>'+(audioHTML||'<article class="panel empty-state">Nenhuma faixa listada.</article>')+'</section>';
+  }else if(tab==='notes'){
+   const notes=read(NOTE,{});box.innerHTML='<article class="panel"><span class="eyebrow">PERSONAL STUDY JOURNAL</span><h2>My Notes · Unit '+u.id+'</h2><p class="muted">Anotações salvas somente neste navegador.</p><textarea class="notes-area" id="unitNotes" placeholder="New vocabulary, questions, mistakes to review...">'+esc(notes[u.id]||'')+'</textarea><button class="action-btn" data-save-notes>Save notes</button></article>';
+  }else{box.innerHTML='<article class="panel empty-state">Esta seção ainda não está disponível.</article>'}
+ }catch(error){console.error('Section render failed:',tab,error);box.innerHTML='<article class="panel empty-state">Não foi possível montar esta seção. Atualize a página e tente novamente.</article>'}
+}
+function gradeQuiz(kind){
+ const u=course.units.find(x=>Number(x.id)===activeUnitId);if(!u)return;
+ const qs=kind==='sb'?u.practice.studentBook:u.practice.workbook;let score=0;
+ qs.forEach((q,i)=>{
+  const node=$('[data-q="'+kind+'-'+i+'"]',main);if(!node)return;let ok=false;
+  if(q.type==='mc'){const chosen=$('input:checked',node);ok=!!chosen&&q.options[Number(chosen.value)]===q.answer}
+  else{const value=$('input',node)?.value.trim().toLowerCase()||'';ok=String(q.answer).split('|').some(x=>x.trim().toLowerCase()===value)&&!!value}
+  if(ok)score++;const fb=$('.feedback',node);fb.className='feedback '+(ok?'good':'bad');fb.textContent=(ok?'Correct. ':'Try again. ')+q.explanation;
+ });
+ const result=$('#result-'+kind);if(result)result.textContent='Score: '+score+'/'+qs.length;toast('Resultado: '+score+'/'+qs.length);
+}
+function renderLibrary(){main.innerHTML='<div class="lesson-head"><div><div class="eyebrow">RESOURCE CENTER</div><h1>Video Library</h1><p>Playlist de vídeos do curso.</p></div></div><article class="panel"><h2>All course videos</h2><div class="youtube-playlist-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQxoluJ46Zz2JxOQUa0oLkCi4tZb9nisC" title="American English File 1 video playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a class="text-link" href="https://www.youtube.com/playlist?list=PLQxoluJ46Zz2JxOQUa0oLkCi4tZb9nisC" target="_blank" rel="noopener noreferrer">Abrir playlist no YouTube ↗</a></article>'}
+function renderProgress(){
+ const p=progress(),done=Object.values(p).filter(Boolean).length;
+ main.innerHTML='<div class="lesson-head"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>Meu progresso</h1><p>Marque cada parte como concluída ao terminar.</p></div></div><article class="panel"><h2>Course completion</h2><div class="progress-track"><div class="progress-fill" style="width:'+Math.round(done/24*100)+'%"></div></div><p>'+done+' / 24 aulas concluídas</p>'+course.units.map(u=>'<div class="media-row"><b>Unit '+u.id+' · '+esc(u.title)+'</b><span>'+(p[u.id+'-sb']?'✓ SB':'○ SB')+' &nbsp; '+(p[u.id+'-wb']?'✓ WB':'○ WB')+'</span></div>').join('')+'<button class="secondary-btn" data-reset-progress>Reset progress</button><button class="secondary-btn" data-export-progress>Export progress</button></article>';
+}
+function route(){
+ if(!course)return;
+ const hash=location.hash||'#home';
+ const unitMatch=hash.match(/^#unit-(\d+)(?:\/([a-z-]+))?$/i);
+ if(unitMatch)renderUnit(Number(unitMatch[1]),unitMatch[2]||'overview');
+ else if(hash==='#library')renderLibrary();
+ else if(hash==='#progress')renderProgress();
+ else{main.innerHTML=HOME_HTML;renderHome()}
+ $$('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.route===(hash==='#library'?'library':hash==='#progress'?'progress':'home')));
+ $$('.unit-nav-link').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===hash));
+ $('#sidebar')?.classList.remove('open');
+}
+async function init(){
+ try{
+  const [courseResponse,mediaResponse]=await Promise.all([fetch('./data/units.json'),fetch('./data/media.json')]);
+  if(!courseResponse.ok||!mediaResponse.ok)throw new Error('Course data could not be loaded');
+  [course,media]=await Promise.all([courseResponse.json(),mediaResponse.json()]);
+  if(!Array.isArray(course.units)||course.units.length!==12)throw new Error('Unexpected course structure');
+  renderNav();renderHome();route();
+ }catch(error){console.error(error);main.innerHTML='<article class="panel empty-state"><h2>Não foi possível carregar o curso.</h2><p>Verifique a publicação dos arquivos data/units.json e data/media.json no GitHub Pages.</p></article>'}
+}
 document.addEventListener('click',event=>{
-const tabButton=event.target.closest('[data-tab]');
-if(tabButton){event.preventDefault();const unitId=activeUnitId||1;renderUnit(unitId,tabButton.dataset.tab);return;}
-const completeButton=event.target.closest('[data-complete]');
-if(completeButton){event.preventDefault();const unitId=activeUnitId||1;const q=progress();q[unitId+'-'+completeButton.dataset.complete]=!q[unitId+'-'+completeButton.dataset.complete];save(STORE,q);renderUnit(unitId);updateProgress();toast('Progresso atualizado');return;}
+ const target=event.target instanceof Element?event.target:null;if(!target)return;
+ const tab=target.closest('[data-tab]');if(tab){event.preventDefault();location.hash='#unit-'+activeUnitId+'/'+tab.dataset.tab;return}
+ const complete=target.closest('[data-complete]');if(complete){const p=progress(),key=activeUnitId+'-'+complete.dataset.complete;p[key]=!p[key];save(STORE,p);route();updateProgress();toast('Progresso atualizado');return}
+ const grade=target.closest('[data-grade]');if(grade){gradeQuiz(grade.dataset.grade);return}
+ const copy=target.closest('[data-copy-prompt]');if(copy){const u=course.units.find(x=>x.id===activeUnitId),prompt=u?.conversation?.[Number(copy.dataset.copyPrompt)]?.prompt;if(prompt)navigator.clipboard?.writeText(prompt).then(()=>toast('Prompt copied')).catch(()=>toast(prompt));return}
+ if(target.closest('[data-save-notes]')){const n=read(NOTE,{});n[activeUnitId]=$('#unitNotes')?.value||'';save(NOTE,n);toast('Anotações salvas');return}
+ if(target.closest('[data-print]')){window.print();return}
+ if(target.closest('[data-reset-progress]')){if(confirm('Reset all course progress on this device?')){save(STORE,{});renderProgress();updateProgress()}return}
+ if(target.closest('[data-export-progress]')){const blob=new Blob([JSON.stringify({progress:progress(),notes:read(NOTE,{})},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='aef1-progress.json';a.click();URL.revokeObjectURL(url);return}
 });
-$('#themeToggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));$('#menuToggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));window.addEventListener('hashchange',route);setTheme(localStorage.getItem(THEME)||'light');init();
+$('#themeToggle')?.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$('#menuToggle')?.addEventListener('click',()=>$('#sidebar')?.classList.toggle('open'));
+window.addEventListener('hashchange',route);
+setTheme(localStorage.getItem(THEME)||'light');
+init();
+})();
